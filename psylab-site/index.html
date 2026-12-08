@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>심리 테스트 연구소</title>
+<meta name="claude:search" content="밝고 귀여운 분위기의 심리테스트 사이트. 성격 유형, 결정 스타일, 세상을 보는 시선을 알려 주는 세 가지 테스트가 있다. 낯선 마을에서 10장면을 따라가는 이야기형 성향 테스트, 3초 안에 고르며 반응 속도를 재는 직관 실험, 매번 새로 그려지는 잉크 얼룩을 해석하는 테스트가 있다. 결과 유형 카드, 결과 복사, 내 기록 보관함이 있는 재미용 성격 테스트 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가볍고 다정한 수다, 쇼츠 썸네일처럼 포근하게
+   IDEA: 카페 테이블에 펼쳐 놓은 귀여운 테스트 카드
+   PICTURE: 노을빛 마을, 노란 초시계, 살아 움직이는 잉크 얼룩
+   COLOUR/TYPE: 따뜻한 베이지 바탕 한 가지 팔레트, 분홍 지배, 살구 보조, 버터 노랑 강조 / Jua + Gowun Dodum
+   LAYOUT: 작은 머리말, 테스트 카드 3장이 첫 화면, 테스트는 한 칸짜리 무대 */
+:root{color-scheme:light;--bg:#fdf6ee;--panel:#ffffff;--panel2:#fff1ec;--ink:#4a3a34;--mut:#8a7a72;--mint:#e2607f;--coral:#d9684a;--gold:#d98a2b;--line:#f0e0d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.ser{font-family:"Jua",sans-serif;font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+a{color:var(--mint)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel2);padding:10px 16px}
+button:hover{border-color:var(--mint)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--mint);border-color:var(--mint);color:#fff;font-weight:700}
+button{box-shadow:0 2px 0 var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{padding:18px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:"Jua";font-size:24px;font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:15px}
+nav a.on{color:var(--ink);background:var(--panel2)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M13 4h8v9l8 14a3 3 0 0 1-3 4H8a3 3 0 0 1-3-4l8-14z" fill="none" stroke="#e2607f" stroke-width="2.5"/><path d="M9 22h16l3 6H6z" fill="#ffb3c1"/><circle cx="15" cy="17" r="1.6" fill="#f3c969"/></svg><b>심리 테스트 연구소</b></a>
+  <nav><a href="#home" data-n="home">전체 테스트</a><a href="#mine" data-n="mine">내 기록</a></nav>
+</div></header>
+
+<style>
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(30px,4.6vw,46px)}
+.hero p{color:var(--mut);margin:10px 0 0;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding:22px 0 10px}
+.exp{background:var(--panel);border:2px solid var(--line);border-radius:24px;box-shadow:0 6px 18px rgb(150 100 80/.1);overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.exp:hover{transform:translateY(-4px);border-color:var(--mint)}
+.exp svg{display:block;width:100%;height:auto}
+.exp div{padding:16px 18px 20px}
+.exp small{color:var(--gold);font-size:13px}
+.exp h2{font-size:24px;margin:4px 0 6px}
+.exp p{margin:0;color:var(--mut);font-size:15px}
+.exp ul{margin:10px 0 0;padding-left:1.1em;font-size:14px;color:var(--ink)}.exp li{margin:2px 0}.exp li::marker{color:var(--mint)}
+.know{background:var(--bg);border-radius:14px;padding:14px 18px;margin-top:14px}.know b{color:var(--mint);font-size:14px}.know ul{margin:6px 0 0;padding-left:1.1em}
+.exp em{display:inline-block;margin-top:12px;font-style:normal;color:var(--coral);font-weight:700}
+.yt{margin:18px 0 40px;padding:16px 20px;border-radius:16px;background:var(--panel2);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.yt p{margin:0}
+</style>
+<main id="home" class="view wrap">
+  <section class="hero"><h1>나에 대해 무엇이 궁금한가요?</h1><p>가볍게 해 보는 심리테스트 모음이에요. 궁금한 것부터 골라 보세요.</p></section>
+  <div class="filters" id="flt"></div>
+  <section class="cards" id="cards"><p class="empty">테스트를 불러오는 중이에요…</p></section>
+  <section class="yt"><p>매일 새 심리테스트 쇼츠는 유튜브 <b>심리 테스트 연구소</b>에서 볼 수 있어요.</p><a id="ytl" href="https://www.youtube.com/@hiddenselflab">채널 보러 가기 (youtube.com/@hiddenselflab)</a></section>
+</main>
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.filters button{min-height:40px;padding:6px 16px;border-radius:999px;font-size:15px;box-shadow:none}
+.filters button.on{background:var(--mint);border-color:var(--mint);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px;padding:16px 0 10px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;box-shadow:0 6px 18px rgb(150 100 80/.08);transition:transform .2s,border-color .2s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:var(--mint)}
+.art{height:130px;display:grid;place-items:center}.art svg{width:84px;height:84px}
+.cb{padding:14px 16px 18px}.cb small{color:var(--gold);font-size:13px}.cb h3{font-size:21px;margin:4px 0 6px}.cb p{margin:0;color:var(--mut);font-size:14px}
+.badge{position:absolute;top:12px;left:12px;background:#fff;color:var(--mint);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.cmt{max-width:760px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.sharebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel2);border-radius:18px;padding:14px 16px;margin-bottom:22px}
+.sharebar span{flex:1 1 180px;font-size:15px}
+.cmt h2{font-size:24px;margin-bottom:10px}
+.cmtbox{background:var(--panel);border:2px dashed var(--line);border-radius:18px;padding:18px;color:var(--mut);font-size:15px}
+.back{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:none;background:transparent}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
+.more a{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);font-size:14px}
+.more a svg{width:36px;height:36px;flex:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:9;animation:up .3s}
+</style>
+
+<style>
+.stage{max-width:760px;margin:0 auto;padding:26px max(4vw,16px) 50px}
+.stage .head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:12px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:22px}.prog i{display:block;height:100%;background:var(--mint);transition:width .4s}
+.scene{background:var(--panel);border:2px solid var(--line);border-radius:26px;box-shadow:0 6px 18px rgb(150 100 80/.1);padding:clamp(20px,4vw,34px);animation:up .45s}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.scene h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}
+.scene p{font-size:17px;margin:0 0 8px;white-space:pre-line}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{text-align:left;font-size:16px;padding:14px 18px;display:flex;gap:12px;align-items:center}
+.opts button b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#fff;font-size:14px}
+.intro-btn{margin-top:22px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+</style>
+<section id="night" class="view"><div class="stage" id="nst"></div></section>
+
+<style>
+.qz{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.qz button{min-height:120px;font-family:"Jua";background:var(--panel2);font-size:clamp(22px,3.4vw,30px);border-radius:18px}
+.qz button:active{transform:scale(.97)}
+.tbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:18px}.tbar i{display:block;height:100%;background:var(--gold);width:100%}
+.vs{text-align:center;color:var(--mut);margin-top:10px;font-size:14px}
+.count{font-family:"Jua";font-size:96px;text-align:center;color:var(--gold);animation:pulse .9s}
+@keyframes pulse{from{transform:scale(1.4);opacity:0}}
+</style>
+<section id="quick" class="view"><div class="stage" id="qst"></div></section>
+
+<style>
+.inkwrap{position:relative;background:#ece6d8;border-radius:18px;overflow:hidden;aspect-ratio:4/3;margin-top:8px}
+.inkwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.inkwrap span{position:absolute;right:12px;bottom:10px;color:#6a645a;font-size:13px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+</style>
+<section id="ink" class="view"><div class="stage" id="ist"></div></section>
+<section id="tv" class="view"><div class="stage" id="tst"></div></section>
+<section id="cmt" class="cmt" style="display:none"><div class="sharebar"><span>재밌었다면 친구에게도 보내 주세요</span><button class="pri" id="shl">링크 복사</button><button id="shn">공유하기</button></div><h2>댓글</h2><div id="giscus" class="cmtbox">댓글을 불러오는 중이에요…</div></section>
+
+<style>
+.res{background:var(--panel);border:2px solid var(--line);border-radius:28px;box-shadow:0 8px 24px rgb(150 100 80/.12);overflow:hidden;animation:up .5s}
+.res .top2{padding:26px clamp(20px,4vw,34px) 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--panel2)}
+.res .top2 svg{width:96px;height:96px}
+.res small{color:var(--gold)}
+.res h2{font-size:clamp(28px,4.4vw,40px);margin:4px 0}
+.res .tag{color:var(--mint);font-size:17px}
+.res .body{padding:20px clamp(20px,4vw,34px) 26px}
+.res .body p{margin:0 0 12px;font-size:17px}
+.res h3{font-size:18px;margin:18px 0 8px;color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.ax{display:grid;gap:10px;margin-top:6px}
+.ax div{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.ax div:last-child{}
+.ax i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--coral) var(--p),var(--line) var(--p))}
+.ax span:last-child{text-align:right}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 4px}
+.stat div{background:var(--panel2);border-radius:14px;padding:12px 14px}.stat b{display:block;font-family:"Jua";font-weight:400;font-size:26px;color:var(--gold)}.stat span{font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+</style>
+
+<style>
+.mine{max-width:760px;margin:0 auto;padding:26px max(4vw,16px) 50px}
+.mine h1{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.rec{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.rec svg{width:54px;height:54px}.rec small{color:var(--mut)}.rec b{font-family:"Jua";font-weight:400;font-size:20px;display:block}
+.empty{color:var(--mut);padding:30px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font-size:14px}
+</style>
+<section id="mine" class="view"><div class="mine" id="mst"></div></section>
+<footer><div class="wrap">이곳의 테스트는 재미로 즐기는 놀이예요. 실제 심리 검사나 진단이 아니에요. 마음이 많이 힘들다면 가까운 사람이나 전문가와 이야기해 보세요.<br>© 심리 테스트 연구소</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),KEY='psylab-records-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let recs=[];try{recs=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=r=>{const m=META[r.exp]||{};recs=recs.filter(x=>x.exp!==r.exp);recs.unshift({exp:r.exp,title:r.title,sub:r.sub,icon:m.icon,color:m.color,at:new Date().toLocaleDateString('ko-KR')});try{localStorage.setItem(KEY,JSON.stringify(recs))}catch(e){}};
+const emblem=(c1,c2,shape)=>`<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#fff"/><circle cx="48" cy="48" r="44" fill="${c1}" opacity=".22"/>${shape==='star'?`<path d="M48 16 L56 40 L82 40 L61 55 L69 80 L48 65 L27 80 L35 55 L14 40 L40 40Z" fill="${c1}"/>`:shape==='moon'?`<circle cx="48" cy="48" r="26" fill="${c1}"/><circle cx="60" cy="40" r="22" fill="${c2}"/>`:shape==='drop'?`<path d="M48 14 C60 34 72 46 72 60 A24 24 0 0 1 24 60 C24 46 36 34 48 14Z" fill="${c1}"/>`:shape==='bolt'?`<path d="M54 12 L28 54 L46 54 L40 84 L70 40 L52 40 L60 12Z" fill="${c1}"/>`:`<rect x="26" y="26" width="44" height="44" rx="10" fill="${c1}" transform="rotate(45 48 48)"/>`}</svg>`;
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent='복사했어요'}catch(e){btn.textContent='복사할 수 없어요'}}
+const pageURL=()=>location.href.split('#')[0];
+
+// ===== 실험 01 : 낯선 마을 =====
+const NS=[
+ {t:'종점, 달무리역',p:'막차에서 깜빡 잠들었다.\n눈을 뜨니 처음 보는 역이다. 역 이름은 달무리역.\n역 밖으로 작은 마을의 불빛이 보인다.',o:[['불빛을 따라 마을로 걸어간다',{c:1}],['역 벤치에 앉아 첫차를 기다린다',{c:-1}]]},
+ {t:'축제의 밤',p:'마을 입구에 들어서자 등불이 줄지어 걸려 있다.\n축제가 한창이다. 누군가 이쪽으로 손짓한다.',o:[['사람들 틈으로 섞여 들어간다',{a:1}],['가장자리에서 조용히 구경한다',{a:-1}],['손짓한 사람에게만 가서 무슨 축제냐고 묻는다',{a:1,b:-1}]]},
+ {t:'우는 아이',p:'인파 사이에서 작은 아이가 울고 있다.\n엄마를 잃어버린 것 같다.',o:[['쪼그려 앉아 눈을 맞추고 이름부터 묻는다',{b:1,a:1}],['주변 어른이나 축제 안내소를 찾아 알린다',{b:-1}],['아이 손을 잡고 엄마를 찾아 함께 걷는다',{b:1,c:1}]]},
+ {t:'노점 할머니',p:'아이의 엄마를 찾아 주자, 노점 할머니가 웃는다.\n“고마워서 하나 주지. 마음을 보여 주는 사탕, 아니면 길을 알려 주는 지도.”',o:[['마음을 보여 주는 사탕',{b:1}],['길을 알려 주는 지도',{b:-1}]]},
+ {t:'들어가지 마시오',p:'마을 뒤편 숲길 앞에 낡은 팻말이 서 있다.\n“들어가지 마시오.” 그런데 숲 안쪽에서 희미한 노랫소리가 들린다.',o:[['노랫소리를 따라 숲으로 들어간다',{c:1}],['팻말을 지키고 돌아선다',{c:-1}],['숲 입구에서 노래가 끝날 때까지 들어 본다',{b:1}]]},
+ {t:'낯선 동행',p:'숲길에서 돌아오는데, 모자를 눌러쓴 여행자가 말을 건다.\n“이 마을 처음이죠? 같이 다닐래요?”',o:[['좋다고 하고 함께 걷는다',{a:1}],['고맙지만 혼자 걷고 싶다고 말한다',{a:-1}],['어디서 왔는지부터 물어본다',{b:-1}]]},
+ {t:'멈춘 시계탑',p:'광장의 시계탑이 자정에서 멈춰 있다.\n관리인이 한숨을 쉰다. “이게 멈추면 아침이 오지 않아요.”',o:[['톱니를 하나씩 살펴 원인을 찾는다',{b:-1}],['관리인에게 시계탑 이야기를 들어 준다',{b:1,a:1}],['일단 이것저것 두드려 본다',{c:1}]]},
+ {t:'끊어진 다리',p:'시계가 다시 움직였다. 첫차 시간이 다가온다.\n그런데 역으로 가는 다리가 끊어져 있다. 건너편까지 세 걸음 남짓.',o:[['뒤로 물러섰다가 힘껏 뛰어넘는다',{c:1}],['멀더라도 돌아가는 길을 찾는다',{c:-1}],['마을 사람들에게 도움을 청한다',{a:1}]]},
+ {t:'남아 줘요',p:'역 앞에 마을 사람들이 모여 있다.\n“하룻밤만 더 있다 가요. 내일은 더 큰 축제가 열려요.”',o:[['하룻밤만 더 머문다',{a:1,b:1}],['고맙다고 인사하고 떠난다',{a:-1,b:-1}],['다음에 꼭 다시 오겠다고 약속한다',{b:1,c:-1}]]},
+ {t:'첫차',p:'첫차에 올랐다. 창밖으로 마을이 안개 속에 사라진다.\n주머니에 무언가 하나 남아 있다. 무엇이길 바라나요?',o:[['축제 사람들과 찍은 사진 한 장',{a:1}],['할머니에게 받은 지도',{b:-1}],['녹지 않은 사탕 하나',{b:1}],['아무것도. 기억이면 충분하다',{c:1}]]}];
+const NT={
+ '+++':{n:'축제의 불꽃',e:['#e2607f','#3a2422','star'],tag:'사람 속에서 가장 밝게 타오르는 사람',d:'당신이 있는 곳에서는 늘 무언가가 시작돼요. 사람을 좋아하고, 마음이 움직이면 바로 몸이 따라가요. 처음 보는 마을에서도 금세 친구를 만드는 타입이에요.',s:['분위기를 살리는 힘','망설임 없는 실행력','진심 어린 공감'],w:'에너지를 다 쓰고 나서야 지친 걸 알아차려요. 혼자 쉬는 시간을 일정에 미리 넣어 두세요.',m:'시계탑 관리인',x:'고양이 서점 주인'},
+ '++-':{n:'등불지기',e:['#f0a83a','#3a3322','drop'],tag:'곁을 지키며 오래 빛나는 사람',d:'화려하게 나서기보다 사람들 곁에서 오래 머물러요. 누가 힘든지 제일 먼저 알아채고, 말없이 등불을 들어 주는 사람이에요. 당신이 있어 주변이 안심해요.',s:['섬세한 배려','변하지 않는 꾸준함','믿음직한 존재감'],w:'남을 챙기느라 내 마음은 뒤로 미뤄요. 가끔은 내가 먼저 기대도 괜찮아요.',m:'별 지도 탐험가',x:'지도 그리는 여행자'},
+ '+-+':{n:'지도 그리는 여행자',e:['#3fae96','#1e3a35','bolt'],tag:'사람과 길을 함께 개척하는 사람',d:'새로운 곳에 뛰어드는 걸 좋아하지만, 무작정 가지는 않아요. 머릿속에 지도를 그리며 사람들을 이끌어요. 모험과 계획을 함께 잡는 드문 균형감의 소유자예요.',s:['빠른 판단력','사람을 이끄는 설득력','위기에 강함'],w:'모두가 내 속도로 걷는 건 아니에요. 뒤처진 사람을 한 번씩 돌아봐 주세요.',m:'고양이 서점 주인',x:'등불지기'},
+ '+--':{n:'마을 촌장',e:['#5f8fe0','#232c3d','gem'],tag:'모두가 기대는 든든한 중심',d:'사람들 사이를 조율하고 일이 굴러가게 만드는 사람이에요. 감정보다 사실을 먼저 보고, 모험보다 안정을 고르지만, 그 덕분에 마을이 무너지지 않아요.',s:['현실 감각','공정한 판단','책임감'],w:'옳은 말이 늘 따뜻하게 들리진 않아요. 결론 전에 한마디 공감을 붙여 보세요.',m:'밤하늘 시인',x:'축제의 불꽃'},
+ '-++':{n:'밤하늘 시인',e:['#a77be0','#2d2438','moon'],tag:'혼자일 때 가장 깊어지는 사람',d:'시끌벅적한 축제보다 숲에서 들려오는 노랫소리에 끌려요. 감정의 결을 누구보다 깊이 느끼고, 그걸 나만의 방식으로 탐험해요. 당신이 본 세상은 남들과 조금 다른 색이에요.',s:['풍부한 상상력','깊은 감수성','독창적인 시선'],w:'생각이 깊어질수록 혼자 가라앉기도 해요. 마음을 한 사람에게라도 꺼내 보여 주세요.',m:'마을 촌장',x:'시계탑 관리인'},
+ '-+-':{n:'고양이 서점 주인',e:['#f08a6a','#3a2a24','moon'],tag:'조용한 다정함으로 세계를 지키는 사람',d:'좋아하는 것들로 채운 작은 세계가 있어요. 넓은 관계보다 깊은 몇 사람을 아끼고, 그들에게는 한없이 다정해요. 당신의 공간에 초대받는 건 특별한 일이에요.',s:['깊은 신뢰 관계','차분한 위로','취향의 확신'],w:'새로운 문을 여는 데 시간이 오래 걸려요. 작은 모험 하나쯤은 나를 더 넓혀 줘요.',m:'지도 그리는 여행자',x:'축제의 불꽃'},
+ '--+':{n:'별 지도 탐험가',e:['#3fae96','#173033','star'],tag:'아무도 가지 않은 길을 혼자 계산하는 사람',d:'궁금한 건 직접 확인해야 직성이 풀려요. 혼자서 원리를 파고들고, 남들이 멈춘 곳에서 한 걸음 더 나가요. 조용하지만 누구보다 대담한 탐험가예요.',s:['분석력','독립심','끝까지 파고드는 집요함'],w:'혼자 다 해결하려다 지칠 수 있어요. 도움을 청하는 것도 실력이에요.',m:'등불지기',x:'마을 촌장'},
+ '---':{n:'시계탑 관리인',e:['#f0a83a','#2a2a22','gem'],tag:'멈춘 시간을 다시 움직이는 사람',d:'꼼꼼하고 차분해요. 원인을 찾을 때까지 톱니를 하나하나 들여다보는 사람이에요. 화려하진 않아도, 당신이 있어야 아침이 와요.',s:['정확함','침착함','믿고 맡길 수 있는 꼼꼼함'],w:'완벽하게 준비될 때까지 기다리다 기회를 놓칠 수 있어요. 70%면 출발해도 괜찮아요.',m:'축제의 불꽃',x:'밤하늘 시인'}};
+let ns={i:-1,a:0,b:0,c:0,max:{a:0,b:0,c:0}};
+function nightRender(){const el=$('nst');
+  if(ns.i<0){el.innerHTML=`<div class="scene"><small style="color:var(--gold)">성격 유형 테스트</small><h2>나는 어떤 성격 유형일까?</h2><div class="know"><b>이 테스트로 알 수 있어요</b><ul><li>8가지 성격 유형 중 내 유형</li><li>혼자/함께, 머리/마음, 안정/모험 중 내가 기우는 쪽</li><li>나와 잘 맞는 유형과 부딪히기 쉬운 유형</li></ul></div><p style="margin-top:16px">막차에서 잠들었다 깨어 보니 낯선 마을이에요. 10개의 장면에서 그 순간 당신이라면 할 법한 행동을 고르세요. 정답은 없어요.</p><button class="pri intro-btn" id="ngo">달무리역에서 눈뜨기</button><p class="note">약 3분 걸려요.</p></div>`;$('ngo').onclick=()=>{ns={i:0,a:0,b:0,c:0,max:{a:0,b:0,c:0}};nightRender()};return}
+  if(ns.i>=NS.length)return nightResult();
+  const s=NS[ns.i];
+  el.innerHTML=`<div class="head"><span>장면 ${ns.i+1} / ${NS.length}</span><span>성격 유형 테스트</span></div><div class="prog"><i style="width:${ns.i/NS.length*100}%"></i></div><div class="scene" key="${ns.i}"><h2>${esc(s.t)}</h2><p>${esc(s.p)}</p><div class="opts">${s.o.map((o,k)=>`<button data-k="${k}"><b>${k+1}</b>${esc(o[0])}</button>`).join('')}</div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const v=s.o[+b.dataset.k][1];for(const x in v)ns[x]+=v[x];ns.i++;nightRender();window.scrollTo({top:0,behavior:RM?'auto':'smooth'})})}
+function nightResult(){
+  const k=(ns.a>=0?'+':'-')+(ns.b>=0?'+':'-')+(ns.c>=0?'+':'-'),t=NT[k];
+  const pct=(v,mx)=>Math.round(50+Math.max(-1,Math.min(1,v/mx))*50);
+  const A=pct(ns.a,6),B=pct(ns.b,6),Cc=pct(ns.c,5);
+  save({exp:'night',title:t.n,sub:t.tag,e:t.e});
+  const txt=`[심리 테스트 연구소] 성격 유형 테스트\n나는 「${t.n}」 — ${t.tag}\n잘 맞는 유형: ${t.m}\n${pageURL()}#night`;
+  $('nst').innerHTML=`<div class="res"><div class="top2">${emblem(...t.e)}<div><small>나의 성격 유형</small><h2>${esc(t.n)}</h2><div class="tag">${esc(t.tag)}</div></div></div><div class="body"><p>${esc(t.d)}</p>
+   <h3>나는 어느 쪽으로 기울까</h3><div class="ax"><div><span>혼자</span><i style="--p:${A}%"></i><span>함께</span></div><div><span>머리</span><i style="--p:${B}%"></i><span>마음</span></div><div><span>안정</span><i style="--p:${Cc}%"></i><span>모험</span></div></div>
+   <h3>당신의 빛나는 점</h3><div class="chips">${t.s.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+   <h3>조금만 조심해요</h3><p>${esc(t.w)}</p>
+   <h3>궁합</h3><p>잘 맞는 유형은 <b>${esc(t.m)}</b>, 부딪히기 쉬운 유형은 <b>${esc(t.x)}</b>이에요.</p>
+   <div class="acts"><button class="pri" id="ncp">결과 복사해서 공유하기</button><button id="nre">처음부터 다시</button><button onclick="location.hash='quick'">다음: 결정 스타일 테스트</button></div></div></div>`;
+  $('ncp').onclick=e=>copy(txt,e.target);$('nre').onclick=()=>{ns.i=-1;nightRender()}}
+
+// ===== 실험 02 : 3초 직관 =====
+const QP=[['바다','산','m'],['편지','전화','m'],['계획','즉흥','h'],['고양이','강아지','x'],['새벽','한밤','x'],['비','눈','m'],['지도','감','h'],['책','영화','x'],['정답','재미','h'],['기억','기록','m'],['말','눈빛','m'],['빨리','정확히','h']];
+let qs=null,qTimer=null;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quickRender(){const el=$('qst');clearInterval(qTimer);
+  if(!qs){el.innerHTML=`<div class="scene"><small style="color:var(--gold)">결정 스타일 테스트</small><h2>나는 직감형일까, 신중형일까?</h2><div class="know"><b>이 테스트로 알 수 있어요</b><ul><li>결정할 때 내가 빠른지 신중한지 (평균 반응 속도를 실제로 재요)</li><li>마음으로 고르는 편인지, 머리로 고르는 편인지</li><li>내가 가장 오래 망설인 선택</li></ul></div><p style="margin-top:16px">두 단어가 나타나면 3초 안에 마음이 가는 쪽을 누르세요. 생각하지 말고 손이 먼저 가는 쪽으로요. 시간이 다 되면 ‘망설임’으로 기록돼요.</p><button class="pri intro-btn" id="qgo">준비됐어요</button><p class="note">10문항 · 약 1분</p></div>`;$('qgo').onclick=()=>{qs={list:shuffle(QP).slice(0,10).map(p=>Math.random()<.5?p:[p[1],p[0],p[2],1]),i:0,ans:[]};countdown(3)};return}
+  if(qs.i>=qs.list.length)return quickResult();
+  const p=qs.list[qs.i],t0=performance.now();
+  el.innerHTML=`<div class="head"><span>${qs.i+1} / ${qs.list.length}</span><span id="qsec">3.0초</span></div><div class="scene" style="padding:22px"><div class="qz"><button data-k="0">${esc(p[0])}</button><button data-k="1">${esc(p[1])}</button></div><div class="vs">마음이 가는 쪽을 누르세요</div><div class="tbar"><i id="qbar"></i></div></div>`;
+  const done=(k)=>{clearInterval(qTimer);const ms=performance.now()-t0;qs.ans.push({p,k,ms});qs.i++;quickRender()};
+  el.querySelectorAll('.qz button').forEach(b=>b.onclick=()=>done(+b.dataset.k));
+  qTimer=setInterval(()=>{const left=Math.max(0,3000-(performance.now()-t0));$('qbar').style.width=left/30+'%';$('qsec').textContent=(left/1000).toFixed(1)+'초';if(left<=0)done(-1)},50)}
+function countdown(n){const el=$('qst');if(n===0)return quickRender();el.innerHTML=`<div class="scene"><div class="count">${n}</div></div>`;setTimeout(()=>countdown(n-1),RM?200:700)}
+function quickResult(){
+  const ok=qs.ans.filter(a=>a.k>=0),avg=ok.length?ok.reduce((s,a)=>s+a.ms,0)/ok.length/1000:3,miss=qs.ans.length-ok.length;
+  const fast=ok.slice().sort((a,b)=>a.ms-b.ms)[0],slow=ok.slice().sort((a,b)=>b.ms-a.ms)[0];
+  // 감성/이성 기울기: m(감성 단어가 앞쪽 배치), h(머리 단어가 앞쪽)
+  let heart=0,head=0;for(const a of ok){const word=a.p[a.k];if(['바다','편지','비','기억','눈빛','즉흥','감','재미'].includes(word))heart++;if(['산','전화','눈','기록','말','계획','지도','정답','정확히','빨리'].includes(word))head++}
+  const sp=avg<1.05?'f':avg<1.7?'m':'s',lean=heart>=head?'h':'t';
+  const R={fh:['번개 같은 직감','#f0a83a','#3a3322','bolt','마음이 먼저 알고, 손이 바로 따라가요. 당신의 첫 느낌은 대체로 맞아요. 사람을 볼 때도, 물건을 고를 때도 ‘왠지’가 당신의 가장 강한 무기예요.'],
+    ft:['번개 같은 판단','#3fae96','#173033','bolt','빠르지만 즉흥이 아니에요. 머릿속에서 계산이 끝나는 속도가 남들보다 빠를 뿐이에요. 결정이 필요한 순간, 사람들이 당신을 쳐다보는 이유예요.'],
+    mh:['따뜻한 저울','#e2607f','#3a2422','drop','마음이 끌리는 쪽을 느끼면서도 한 박자 확인하고 움직여요. 감정과 현실 사이에서 균형을 잡는 사람이라, 주변의 고민 상담 창구가 되기 쉬워요.'],
+    mt:['차가운 저울','#5f8fe0','#232c3d','gem','감정에 휩쓸리지 않고 적당히 빠르게 결정해요. 실수가 적고 안정적이에요. 당신의 선택에는 늘 이유가 있어요.'],
+    sh:['깊은 우물','#a77be0','#2d2438','moon','쉽게 고르지 못하는 건 둘 다 소중하게 느끼기 때문이에요. 마음속 우물이 깊어서, 한 번 정한 것은 오래 아껴요.'],
+    st:['신중한 설계자','#f0a83a','#2a2a22','gem','당신은 고르기 전에 경우의 수를 펼쳐 봐요. 3초는 당신에게 짧은 시간이에요. 대신 당신이 내린 결정은 잘 무너지지 않아요.']}[sp+lean];
+  save({exp:'quick',title:R[0],sub:`평균 반응 ${avg.toFixed(2)}초`,e:[R[1],R[2],R[3]]});
+  const txt=`[심리 테스트 연구소] 결정 스타일 테스트\n나는 「${R[0]}」 · 평균 반응 ${avg.toFixed(2)}초\n${pageURL()}#quick`;
+  $('qst').innerHTML=`<div class="res"><div class="top2">${emblem(R[1],R[2],R[3])}<div><small>나의 결정 스타일</small><h2>${R[0]}</h2><div class="tag">${lean==='h'?'마음':'머리'}가 이끄는 ${sp==='f'?'빠른':sp==='m'?'균형 잡힌':'신중한'} 사람</div></div></div><div class="body">
+   <div class="stat"><div><b>${avg.toFixed(2)}초</b><span>평균 반응 속도</span></div><div><b>${fast?esc(fast.p[fast.k]):'-'}</b><span>가장 빨리 고른 것 (${fast?(fast.ms/1000).toFixed(2):'-'}초)</span></div><div><b>${slow?esc(slow.p[slow.k]):'-'}</b><span>가장 오래 망설인 것</span></div><div><b>${miss}번</b><span>시간 초과</span></div></div>
+   <p style="margin-top:14px">${R[4]}</p>
+   <h3>당신의 선택들</h3><div class="chips">${qs.ans.map(a=>`<span>${a.k<0?`${esc(a.p[0])}/${esc(a.p[1])} → 망설임`:`${esc(a.p[a.k])} · ${(a.ms/1000).toFixed(1)}초`}</span>`).join('')}</div>
+   ${slow&&slow.ms>1800?`<h3>오래 망설인 그 선택</h3><p>‘${esc(slow.p[0])}’와 ‘${esc(slow.p[1])}’ 사이에서 가장 오래 머물렀어요. 둘 다 당신에게 의미 있는 것일지도 몰라요.</p>`:''}
+   <div class="acts"><button class="pri" id="qcp">결과 복사해서 공유하기</button><button id="qre">다시 재 보기</button><button onclick="location.hash='ink'">다음: 시선 테스트</button></div></div></div>`;
+  $('qcp').onclick=e=>copy(txt,e.target);$('qre').onclick=()=>{qs=null;quickRender()}}
+
+// ===== 실험 03 : 잉크 얼룩 =====
+const IP={l:['날개를 편 나비','박쥐','마주 보는 두 마리 새','여우 얼굴','사슴뿔','춤추는 해파리'],p:['마주 보고 선 두 사람','가면','손을 맞댄 두 손','웃는 얼굴','포옹하는 사람들','왕관을 쓴 사람'],o:['꽃병','등불','열쇠','오래된 의자','종','촛대'],n:['불꽃놀이','호수에 비친 산','폭풍 치는 구름','동굴 입구','흩날리는 꽃잎','밤하늘의 은하']};
+const IT={l:['생명을 보는 눈','#3fae96','#173033','drop','얼룩에서 살아 있는 것을 먼저 찾았어요. 당신은 움직임과 생기를 사랑하는 사람이에요. 몸으로 느끼는 감각이 예민하고, 지친 사람에게 활기를 나눠 주는 힘이 있어요.'],
+  p:['사람을 보는 눈','#e2607f','#3a2422','star','어떤 모양에서도 사람을 찾아냈어요. 당신의 마음은 늘 관계를 향해 있어요. 누군가의 표정, 둘 사이의 거리 같은 것이 당신에게는 가장 선명하게 보여요.'],
+  o:['쓰임을 보는 눈','#f0a83a','#2a2a22','gem','흐릿한 얼룩에서도 쓸모 있는 형태를 짚어냈어요. 당신은 현실을 단단하게 붙잡는 사람이에요. 막연한 것을 구체적으로 바꾸는 능력이 있어요.'],
+  n:['풍경을 보는 눈','#a77be0','#2d2438','moon','작은 얼룩 속에서 커다란 세계를 봤어요. 당신의 상상력은 화면 밖으로 넓게 번져 나가요. 큰 그림을 먼저 보는 사람이라, 남들이 놓친 가능성을 찾아내요.']};
+let is=null;
+function blot(cv,seed){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),W=cv.width=Math.round(r.width*dpr),H=cv.height=Math.round(r.height*dpr),g=cv.getContext('2d');
+  let s=seed;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  g.fillStyle='#ece6d8';g.fillRect(0,0,W,H);g.fillStyle='#1b2326';
+  const cx=W/2,blobs=[];for(let i=0;i<11+Math.floor(rnd()*8);i++){blobs.push([rnd()*W*.4,H*.1+rnd()*H*.8,(5+rnd()*rnd()*38)*W/400])}
+  try{g.filter='blur('+(1.2*dpr)+'px)'}catch(e){}
+  const parts=[];for(const [dx,y,rr] of blobs){parts.push([dx,y,rr]);const n=2+Math.floor(rnd()*4);for(let j=0;j<n;j++){const an=rnd()*Math.PI*2,d=rr*(.4+rnd()*.7);parts.push([Math.max(0,dx+Math.cos(an)*d),y+Math.sin(an)*d,rr*(.35+rnd()*.55)])}}
+  for(const [dx,y,rr] of parts)for(const side of [-1,1]){g.beginPath();g.ellipse(cx+side*(dx*.9+2),y,rr,rr*(.75+rnd()*.5),rnd()*Math.PI,0,Math.PI*2);g.fill()}
+  // 이어 붙이는 몸통
+  g.beginPath();g.ellipse(cx,H*.5,W*.02+rnd()*W*.03,H*.22+rnd()*H*.12,0,0,Math.PI*2);g.fill();g.fillStyle='#ece6d8';for(let i=0;i<4;i++){const dx=W*.04+rnd()*W*.2,y=H*.25+rnd()*H*.5,rr=(4+rnd()*14)*W/400;for(const side of [-1,1]){g.beginPath();g.arc(cx+side*dx,y,rr,0,Math.PI*2);g.fill()}}g.fillStyle='#1b2326';
+  for(let i=0;i<30;i++){const dx=rnd()*W*.4,y=rnd()*H,rr=rnd()*3*W/400;for(const side of [-1,1]){g.beginPath();g.arc(cx+side*dx,y,rr,0,Math.PI*2);g.fill()}}}
+function inkRender(){const el=$('ist');
+  if(!is){el.innerHTML=`<div class="scene"><small style="color:var(--gold)">시선 테스트</small><h2>나는 세상에서 무엇을 먼저 볼까?</h2><div class="know"><b>이 테스트로 알 수 있어요</b><ul><li>사람, 생명, 사물, 풍경 중 내 눈이 먼저 가는 곳</li><li>그 시선이 말해 주는 내 관심과 성향 (관계 중심인지, 현실 중심인지, 상상 중심인지)</li></ul></div><p style="margin-top:16px">잉크 얼룩 4장이 나타나요. 얼룩은 시작할 때마다 새로 그려져서 같은 얼룩은 다시 나오지 않아요. 가장 먼저 눈에 들어온 것을 고르세요.</p><button class="pri intro-btn" id="igo">잉크 떨어뜨리기</button><p class="note">실제 로르샤흐 검사가 아닌, 재미로 즐기는 놀이예요.</p></div>`;$('igo').onclick=()=>{is={i:0,cnt:{l:0,p:0,o:0,n:0},seeds:[1,2,3,4].map(()=>1+Math.floor(Math.random()*2e9)),picks:[]};inkRender()};return}
+  if(is.i>=4)return inkResult();
+  const opts=shuffle(['l','p','o','n']).map(c=>[c,IP[c][Math.floor(Math.random()*IP[c].length)]]);
+  el.innerHTML=`<div class="head"><span>얼룩 ${is.i+1} / 4</span><span>얼룩 번호 #${String(is.seeds[is.i]).slice(-5)}</span></div><div class="prog"><i style="width:${is.i/4*100}%"></i></div><div class="scene" style="padding:18px"><div class="inkwrap"><canvas id="cv" aria-label="좌우 대칭 잉크 얼룩"></canvas><span>오직 당신에게만 번진 얼룩</span></div><p style="margin-top:14px">무엇이 보이나요?</p><div class="opts two">${opts.map((o,k)=>`<button data-k="${k}"><b>${k+1}</b>${esc(o[1])}</button>`).join('')}</div></div>`;
+  const cv=$('cv');requestAnimationFrame(()=>blot(cv,is.seeds[is.i]));
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.k];is.cnt[o[0]]++;is.picks.push(o[1]);is.i++;inkRender()})}
+function inkResult(){
+  const top=Object.entries(is.cnt).sort((a,b)=>b[1]-a[1]),k=top[0][0],t=IT[k],second=top[1][1]>0?IT[top[1][0]][0]:'';
+  save({exp:'ink',title:t[0],sub:is.picks.join(' · '),e:[t[1],t[2],t[3]]});
+  const txt=`[심리 테스트 연구소] 시선 테스트\n나는 「${t[0]}」\n내가 본 것: ${is.picks.join(', ')}\n${pageURL()}#ink`;
+  $('ist').innerHTML=`<div class="res"><div class="top2">${emblem(t[1],t[2],t[3])}<div><small>내가 세상을 보는 시선</small><h2>${t[0]}</h2><div class="tag">${{l:'살아 있는 것',p:'사람',o:'쓸모 있는 물건',n:'넓은 풍경'}[k]}을 먼저 보는 사람 · 4장 중 ${top[0][1]}장</div></div></div><div class="body"><p>${t[4]}</p>
+   ${second&&top[1][1]>=1&&top[0][1]<3?`<p>두 번째로 많이 본 것은 ‘${second}’ 쪽이에요. 두 시선을 함께 가진 사람이에요.</p>`:''}
+   <h3>당신이 본 것들</h3><div class="chips">${is.picks.map(p=>`<span>${esc(p)}</span>`).join('')}</div>
+   <div class="acts"><button class="pri" id="icp">결과 복사해서 공유하기</button><button id="ire">새 얼룩으로 다시</button><button onclick="location.hash='mine'">내 기록 보기</button></div></div></div>`;
+  $('icp').onclick=e=>copy(txt,e.target);$('ire').onclick=()=>{is=null;inkRender()}}
+
+// ===== 사이트 데이터 =====
+let META={},LIST=[],SITE={giscus:{}},CAT='전체',dt=null,cur='home';
+const IC={
+ heart:'<path d="M32 54C14 40 6 30 10 20c4-10 16-10 22 0 6-10 18-10 22 0 4 10-4 20-22 34z" fill="#ff8fa3"/>',
+ spark:'<path d="M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" fill="#b9a6ff"/><circle cx="51" cy="13" r="4" fill="#ffd66b" stroke="none"/>',
+ mustache:'<circle cx="32" cy="30" r="20" fill="#ffd9b8"/><circle cx="24" cy="26" r="6" fill="#fff"/><circle cx="40" cy="26" r="6" fill="#fff"/><path d="M30 26h4"/><path d="M18 40c6-6 10-2 14-4 4 2 8-2 14 4-6 4-10 0-14 2-4-2-8 2-14-2z" fill="#4a3a34"/>',
+ tie:'<path d="M18 10h28l-6 10H24z" fill="#fff"/><path d="M28 20h8l-2 6 6 22-8 8-8-8 6-22z" fill="#7aa7ff"/>',
+ bowl:'<path d="M8 30h48c0 14-10 22-24 22S8 44 8 30z" fill="#ff9e7a"/><path d="M24 22c-3-4 3-6 0-10M32 22c-3-4 3-6 0-10M40 22c-3-4 3-6 0-10" fill="none"/>',
+ shield:'<path d="M32 8l20 8v16c0 12-10 20-20 24-10-4-20-12-20-24V16z" fill="#8fd3b0"/><path d="M32 42c-8-6-10-10-8-14 2-4 6-3 8 0 2-3 6-4 8 0 2 4 0 8-8 14z" fill="#fff"/>',
+ paw:'<ellipse cx="32" cy="42" rx="13" ry="11" fill="#d9a37a"/><circle cx="17" cy="26" r="6" fill="#d9a37a"/><circle cx="27" cy="18" r="6" fill="#d9a37a"/><circle cx="37" cy="18" r="6" fill="#d9a37a"/><circle cx="47" cy="26" r="6" fill="#d9a37a"/>',
+ plane:'<path d="M8 36l48-20c4-2 6 2 2 4L40 32l-4 18-6-2 2-12-12 4-4 6-4-2 2-8z" fill="#7cc7d6"/>',
+ coin:'<circle cx="32" cy="32" r="22" fill="#ffd66b"/><circle cx="32" cy="32" r="15" fill="none"/><path d="M24 24l4 16 4-12 4 12 4-16M22 31h20" fill="none" stroke-width="2.5"/>',
+ people:'<circle cx="22" cy="22" r="8" fill="#ffb3c1"/><circle cx="42" cy="22" r="8" fill="#ffd66b"/><path d="M8 52c0-10 6-16 14-16s14 6 14 16z" fill="#ffb3c1"/><path d="M28 52c0-10 6-16 14-16s14 6 14 16z" fill="#ffd66b"/>',
+ train:'<rect x="12" y="14" width="40" height="32" rx="8" fill="#ff9e7a"/><rect x="18" y="20" width="12" height="10" rx="2" fill="#fff"/><rect x="34" y="20" width="12" height="10" rx="2" fill="#fff"/><circle cx="22" cy="50" r="4" fill="#4a3a34"/><circle cx="42" cy="50" r="4" fill="#4a3a34"/>',
+ clock:'<circle cx="28" cy="34" r="20" fill="#fff"/><path d="M28 34V22M28 34l8 5" fill="none"/><path d="M50 8L40 30h8l-6 20 14-26h-8l6-16z" fill="#ffbf3f"/>',
+ ink:'<path d="M32 10c-8 0-12 6-10 12-8-2-12 4-10 10 3 8 10 4 12 10 2 6 8 12 8 12s6-6 8-12c2-6 9-2 12-10 2-6-2-12-10-10 2-6-2-12-10-12z" fill="#4a3a34"/><circle cx="26" cy="28" r="3" fill="#fff" stroke="none"/><circle cx="38" cy="28" r="3" fill="#fff" stroke="none"/>'};
+const icon=(n,sz)=>`<svg viewBox="0 0 64 64" ${sz?`width="${sz}" height="${sz}"`:''} aria-hidden="true"><g stroke="#4a3a34" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${IC[n]||IC.spark}</g></svg>`;
+function note(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+const linkOf=id=>location.href.split('#')[0]+'#'+id;
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);note(msg||'복사했어요')}catch(e){note('복사할 수 없어요. 주소창의 링크를 복사해 주세요')}}
+async function shareNative(title,text,url){if(navigator.share){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(url,'링크를 복사했어요')}
+
+// ===== 첫 화면 =====
+function homeRender(){
+  const cats=['전체',...new Set(LIST.map(t=>t.cat))];
+  $('flt').innerHTML=cats.map(c=>`<button class="${c===CAT?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  $('flt').querySelectorAll('button').forEach(b=>b.onclick=()=>{CAT=b.dataset.c;homeRender()});
+  const done=new Set(recs.map(r=>r.exp));
+  $('cards').innerHTML=LIST.filter(t=>CAT==='전체'||t.cat===CAT).map(t=>`<a class="card" href="#${esc(t.id)}">${t.new&&!done.has(t.id)?'<span class="badge">NEW</span>':done.has(t.id)?'<span class="badge" style="color:var(--mut)">해 봤어요</span>':''}<div class="art" style="background:${esc(t.color)}">${icon(t.icon)}</div><div class="cb"><small>${esc(t.cat)} · ${t.q}문항 · 약 ${t.min}분</small><h3>${esc(t.title)}</h3><p>${esc(t.sub)}</p></div></a>`).join('')}
+
+// ===== 데이터 테스트 엔진 =====
+async function loadTest(id){
+  $('tst').innerHTML='<p class="empty">테스트를 불러오는 중이에요…</p>';
+  try{const r=await fetch(`tests/${id}.json`);if(!r.ok)throw 0;const t=await r.json();dt={t,i:-1,ans:[]};testRender()}
+  catch(e){$('tst').innerHTML='<p class="empty">테스트를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</p>'}}
+function testRender(){const t=dt.t,el=$('tst');
+  if(dt.i<0){el.innerHTML=`<div class="scene"><small style="color:var(--gold)">${esc(t.cat)} · ${t.questions.length}문항</small><h2>${esc(t.title)}</h2><p style="color:var(--mut)">${esc(t.sub)}</p><div class="know"><b>이 테스트로 알 수 있어요</b><ul>${(t.learn||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${t.intro?`<p style="margin-top:16px">${esc(t.intro)}</p>`:''}<button class="pri intro-btn" id="tgo">시작하기</button>${t.note?`<p class="note">${esc(t.note)}</p>`:''}</div>`;$('tgo').onclick=()=>{dt.i=0;dt.ans=[];testRender()};return}
+  if(dt.i>=t.questions.length)return testResult();
+  const q=t.questions[dt.i];
+  el.innerHTML=`<div class="head"><span>${dt.i>0?'<button class="back" id="tbk">← 이전</button>':''} ${dt.i+1} / ${t.questions.length}</span><span>${esc(t.title)}</span></div><div class="prog"><i style="width:${dt.i/t.questions.length*100}%"></i></div><div class="scene"><h2>${esc(q.q)}</h2><div class="opts">${q.options.map((o,k)=>`<button data-k="${k}"><b>${k+1}</b>${esc(o.t)}</button>`).join('')}</div></div>`;
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{dt.ans[dt.i]=+b.dataset.k;dt.i++;testRender();window.scrollTo({top:0,behavior:RM?'auto':'smooth'})});
+  if($('tbk'))$('tbk').onclick=()=>{dt.i--;testRender()}}
+function score(t,ans){
+  const tally={};t.questions.forEach((q,i)=>{const s=(q.options[ans[i]]||{}).s||{};for(const k in s)tally[k]=(tally[k]||0)+s[k]});
+  if(t.mode==='axes'){const key=t.axes.map(([a,b])=>(tally[a]||0)>=(tally[b]||0)?a:b).join('');
+    const bars=t.axes.map(([a,b,la,lb])=>{const x=tally[a]||0,y=tally[b]||0,p=x+y?Math.round(x/(x+y)*100):50;return{l:`${la} ${a}`,r:`${lb} ${b}`,p}});return{key,bars,kind:'axes'}}
+  if(t.mode==='sum'){const v=tally.v||0;let key=null,best=-1;for(const k in t.results){const m=t.results[k].min||0;if(v>=m&&m>best){best=m;key=k}}return{key,pct:Math.round(v/(t.max||1)*100),kind:'sum'}}
+  const keys=Object.keys(t.results),tot=keys.reduce((s,k)=>s+(tally[k]||0),0)||1;
+  const sorted=keys.map(k=>[k,tally[k]||0]).sort((a,b)=>b[1]-a[1]);
+  return{key:sorted[0][0],ranks:sorted.slice(0,3).map(([k,v])=>({k,p:Math.round(v/tot*100)})),kind:'score'}}
+function testResult(){const t=dt.t,sc=score(t,dt.ans),r=t.results[sc.key],nm=k=>t.results[k]?t.results[k].name:k;
+  save({exp:t.id,title:r.name,sub:r.tag});
+  const txt=`[심리 테스트 연구소] ${t.title}\n나의 결과는 「${r.name}」\n${r.tag}\n${linkOf(t.id)}`;
+  let extra='';
+  if(sc.kind==='axes')extra=`<h3>나는 어느 쪽일까</h3><div class="ax">${sc.bars.map(b=>`<div><span>${esc(b.l)}</span><i style="--p:${b.p}%"></i><span>${esc(b.r)}</span></div>`).join('')}</div>`;
+  if(sc.kind==='sum')extra=`<h3>측정 결과</h3><div class="ax"><div><span>0%</span><i style="--p:${sc.pct}%"></i><span>100%</span></div></div><p style="margin-top:8px"><b style="color:var(--mint);font-size:22px">${sc.pct}%</b></p>`;
+  if(sc.kind==='score')extra=`<h3>나와 닮은 정도</h3><div class="ax">${sc.ranks.map(x=>`<div><span>${esc(nm(x.k))}</span><i style="--p:${x.p}%"></i><span>${x.p}%</span></div>`).join('')}</div>`;
+  const others=LIST.filter(x=>x.id!==t.id&&!recs.some(r=>r.exp===x.id)).slice(0,3);
+  $('tst').innerHTML=`<div class="res"><div class="top2"><div style="width:96px;height:96px;border-radius:50%;background:${esc(t.color)};display:grid;place-items:center">${icon(t.icon,64)}</div><div><small>${esc(t.title)} 결과</small><h2>${esc(r.name)}</h2><div class="tag">${esc(r.tag)}</div></div></div><div class="body">
+   ${t.mode==='axes'?`<p style="font-family:Jua;font-size:28px;color:var(--mint);margin:0 0 6px">${esc(sc.key)}</p>`:''}<p>${esc(r.desc)}</p>${extra}
+   <h3>나의 빛나는 점</h3><div class="chips">${(r.good||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+   <h3>조금만 조심해요</h3><p>${esc(r.care)}</p>
+   ${r.match?`<h3>궁합</h3><p>잘 맞는 유형은 <b>${esc(nm(r.match))}</b>${r.clash?`, 부딪히기 쉬운 유형은 <b>${esc(nm(r.clash))}</b>`:''}이에요.</p>`:''}
+   <div class="acts"><button class="pri" id="rcp">결과 복사하기</button><button id="rsh">공유하기</button><button id="rre">다시 하기</button></div>
+   ${others.length?`<h3>이런 테스트는 어때요?</h3><div class="more">${others.map(o=>`<a href="#${esc(o.id)}"><span style="background:${esc(o.color)};border-radius:10px;display:grid;place-items:center;padding:3px">${icon(o.icon,32)}</span>${esc(o.title)}</a>`).join('')}</div>`:''}</div></div>`;
+  $('rcp').onclick=()=>copyText(txt,'결과를 복사했어요');$('rsh').onclick=()=>shareNative(t.title,`나의 결과는 「${r.name}」`,linkOf(t.id));$('rre').onclick=()=>{dt.i=-1;testRender()};window.scrollTo(0,0)}
+
+// ===== 댓글 (giscus) =====
+function comments(id){const g=SITE.giscus||{},box=$('giscus');
+  if(!g.repo||!g.repoId||!g.categoryId){box.className='cmtbox';box.textContent='댓글 기능을 준비하고 있어요. 곧 열릴 거예요!';return}
+  box.className='';box.innerHTML='';const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
+  const a={repo:g.repo,'repo-id':g.repoId,category:g.category||'General','category-id':g.categoryId,mapping:'specific',term:'test-'+id,strict:'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:'light',lang:'ko',loading:'lazy'};
+  for(const k in a)sc.setAttribute('data-'+k,a[k]);box.appendChild(sc)}
+
+// ===== 내 기록 =====
+function mineRender(){
+  $('mst').innerHTML=`<h1>내 기록</h1><p style="color:var(--mut);margin:0">테스트마다 마지막 결과가 이 기기에만 저장돼요.</p>${recs.length?recs.map(r=>`<a class="rec" href="#${esc(r.exp)}" style="text-decoration:none;color:var(--ink)"><span style="width:54px;height:54px;border-radius:50%;background:${esc(r.color||'#fff1ec')};display:grid;place-items:center">${icon(r.icon||'spark',36)}</span><div><small>${esc((META[r.exp]||{}).title||'')} · ${esc(r.at)}</small><b>${esc(r.title)}</b><span style="color:var(--mut);font-size:14px">${esc(r.sub)}</span></div></a>`).join('')+`<p style="margin-top:18px;color:var(--mint)">${recs.length}개 테스트를 해 봤어요. 전체 ${LIST.length}개 중 ${LIST.length-recs.length}개가 남았어요.</p>`:'<p class="empty">아직 기록이 없어요. <a href="#home">첫 테스트를 골라 볼까요?</a></p>'}`}
+
+// ===== 라우팅 =====
+const VIEWS=['home','night','quick','ink','tv','mine'];
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
+  let v=h;if(META[h]&&META[h].kind==='data')v='tv';if(!VIEWS.includes(v)||v==='tv'&&!META[h])v='home';
+  cur=h;for(const x of VIEWS)$(x).style.display=x===v?'':'none';
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===v));
+  clearInterval(qTimer);
+  const isTest=!!META[h];$('cmt').style.display=isTest?'':'none';
+  if(v==='home')homeRender();if(v==='night')nightRender();if(v==='quick'){qs=null;quickRender()}if(v==='ink')inkRender();if(v==='mine')mineRender();if(v==='tv')loadTest(h);
+  if(isTest){document.title=META[h].title+' | '+(SITE.name||'심리 테스트 연구소');comments(h)}else document.title=SITE.name||'심리 테스트 연구소';
+  window.scrollTo(0,0)}
+$('shl').onclick=()=>copyText(linkOf(cur),'링크를 복사했어요');
+$('shn').onclick=()=>shareNative((META[cur]||{}).title||'심리 테스트 연구소','같이 해 보자!',linkOf(cur));
+Promise.all([fetch('site.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('tests/index.json').then(r=>r.json())]).then(([site,list])=>{
+  SITE=Object.assign(SITE,site);LIST=list;for(const t of list)META[t.id]=t;
+  if(SITE.youtube){$('ytl').href=SITE.youtube}
+  addEventListener('hashchange',route);route()}).catch(()=>{$('cards').innerHTML='<p class="empty">테스트 목록을 불러오지 못했어요. 사이트를 웹 서버(배포 주소)에서 열어 주세요.</p>'});
+
+}
+</script>
+</body></html>

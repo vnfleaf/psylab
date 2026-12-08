@@ -6,5 +6,11 @@
   "repoId": "",
   "category": "General",
   "categoryId": ""
+ },
+ "ads": {
+  "head": "",
+  "home": "",
+  "result": "",
+  "page": ""
  }
 }

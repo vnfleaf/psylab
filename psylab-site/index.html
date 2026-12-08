@@ -21,6 +21,13 @@
 <meta name="claude:search" content="밝고 귀여운 분위기의 심리테스트 사이트. 성격 유형, 결정 스타일, 세상을 보는 시선을 알려 주는 세 가지 테스트가 있다. 낯선 마을에서 10장면을 따라가는 이야기형 성향 테스트, 3초 안에 고르며 반응 속도를 재는 직관 실험, 매번 새로 그려지는 잉크 얼룩을 해석하는 테스트가 있다. 결과 유형 카드, 결과 복사, 내 기록 보관함이 있는 재미용 성격 테스트 모음.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BYK4DB8LBC"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-BYK4DB8LBC',{send_page_view:false});
+</script>
 <style>
 /* VOICE: 가볍고 다정한 수다, 쇼츠 썸네일처럼 포근하게
    IDEA: 카페 테이블에 펼쳐 놓은 귀여운 테스트 카드
@@ -388,6 +395,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
   if(v==='home')homeRender();if(v==='night')nightRender();if(v==='quick'){qs=null;quickRender()}if(v==='ink')inkRender();if(v==='mine')mineRender();if(v==='tv')loadTest(h);
   fillAd('ad-page',isTest?'page':'');if(v==='home')fillAd('ad-home','home');else fillAd('ad-home','');
   if(isTest){document.title=META[h].title+' | '+(SITE.name||'심리 테스트 연구소');comments(h)}else document.title=SITE.name||'심리 테스트 연구소';
+  if(window.gtag)gtag('event','page_view',{page_title:document.title,page_location:location.href,page_path:location.pathname+(location.hash||'')});
   window.scrollTo(0,0)}
 $('shl').onclick=()=>copyText(linkOf(cur),'링크를 복사했어요');
 $('shn').onclick=()=>shareNative((META[cur]||{}).title||'심리 테스트 연구소','같이 해 보자!',linkOf(cur));

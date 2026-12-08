@@ -3,6 +3,10 @@
 이 저장소는 정적 웹사이트 **심리 테스트 연구소**입니다. 서버도, 빌드 과정도 없습니다.
 GitHub에 올리면 GitHub Pages가 그대로 배포합니다. 이 문서는 사이트를 관리하는 AI 비서가 읽는 설명서입니다.
 
+> **위치 안내:** 이 저장소에서는 사이트 파일이 모두 `psylab-site/` 폴더 안에 있다. 아래 경로는 전부 `psylab-site/` 기준이다 (예: `psylab-site/tests/love.json`).
+> 배포는 `.github/workflows/pages.yml`이 `main`에 푸시될 때마다 `psylab-site/` 폴더를 GitHub Pages(https://vnfleaf.github.io/psylab/)로 자동 배포한다. 이 워크플로 파일은 고치지 않는다.
+> 검사기는 `psylab-site/` 폴더 안에서 실행한다: `cd psylab-site && node tools/validate.mjs`
+
 ## 폴더 구조
 
 ```

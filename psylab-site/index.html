@@ -76,6 +76,7 @@ nav a.on{color:var(--ink);background:var(--panel2)}
   <section class="hero"><h1>나에 대해 무엇이 궁금한가요?</h1><p>가볍게 해 보는 심리테스트 모음이에요. 궁금한 것부터 골라 보세요.</p></section>
   <div class="filters" id="flt"></div>
   <section class="cards" id="cards"><p class="empty">테스트를 불러오는 중이에요…</p></section>
+  <div class="ad" id="ad-home"></div>
   <section class="yt"><p>매일 새 심리테스트 쇼츠는 유튜브 <b>심리 테스트 연구소</b>에서 볼 수 있어요.</p><a id="ytl" href="https://www.youtube.com/@hiddenselflab">채널 보러 가기 (youtube.com/@hiddenselflab)</a></section>
 </main>
 <style>
@@ -92,6 +93,7 @@ nav a.on{color:var(--ink);background:var(--panel2)}
 .sharebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel2);border-radius:18px;padding:14px 16px;margin-bottom:22px}
 .sharebar span{flex:1 1 180px;font-size:15px}
 .cmt h2{font-size:24px;margin-bottom:10px}
+.ad{margin:18px 0;text-align:center;overflow:hidden}.ad:empty{display:none}
 .cmtbox{background:var(--panel);border:2px dashed var(--line);border-radius:18px;padding:18px;color:var(--mut);font-size:15px}
 .back{min-height:36px;padding:4px 12px;font-size:14px;box-shadow:none;background:transparent}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:10px}
@@ -136,7 +138,7 @@ nav a.on{color:var(--ink);background:var(--panel2)}
 </style>
 <section id="ink" class="view"><div class="stage" id="ist"></div></section>
 <section id="tv" class="view"><div class="stage" id="tst"></div></section>
-<section id="cmt" class="cmt" style="display:none"><div class="sharebar"><span>재밌었다면 친구에게도 보내 주세요</span><button class="pri" id="shl">링크 복사</button><button id="shn">공유하기</button></div><h2>댓글</h2><div id="giscus" class="cmtbox">댓글을 불러오는 중이에요…</div></section>
+<section id="cmt" class="cmt" style="display:none"><div class="sharebar"><span>재밌었다면 친구에게도 보내 주세요</span><button class="pri" id="shl">링크 복사</button><button id="shn">공유하기</button></div><div class="ad" id="ad-page"></div><h2 id="cmth">댓글</h2><div id="giscus" class="cmtbox">댓글을 불러오는 중이에요…</div></section>
 
 <style>
 .res{background:var(--panel);border:2px solid var(--line);border-radius:28px;box-shadow:0 8px 24px rgb(150 100 80/.12);overflow:hidden;animation:up .5s}
@@ -355,13 +357,16 @@ function testResult(){const t=dt.t,sc=score(t,dt.ans),r=t.results[sc.key],nm=k=>
    <h3>나의 빛나는 점</h3><div class="chips">${(r.good||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
    <h3>조금만 조심해요</h3><p>${esc(r.care)}</p>
    ${r.match?`<h3>궁합</h3><p>잘 맞는 유형은 <b>${esc(nm(r.match))}</b>${r.clash?`, 부딪히기 쉬운 유형은 <b>${esc(nm(r.clash))}</b>`:''}이에요.</p>`:''}
-   <div class="acts"><button class="pri" id="rcp">결과 복사하기</button><button id="rsh">공유하기</button><button id="rre">다시 하기</button></div>
+   <div class="acts"><button class="pri" id="rcp">결과 복사하기</button><button id="rsh">공유하기</button><button id="rre">다시 하기</button></div><div class="ad" id="ad-result"></div>
    ${others.length?`<h3>이런 테스트는 어때요?</h3><div class="more">${others.map(o=>`<a href="#${esc(o.id)}"><span style="background:${esc(o.color)};border-radius:10px;display:grid;place-items:center;padding:3px">${icon(o.icon,32)}</span>${esc(o.title)}</a>`).join('')}</div>`:''}</div></div>`;
-  $('rcp').onclick=()=>copyText(txt,'결과를 복사했어요');$('rsh').onclick=()=>shareNative(t.title,`나의 결과는 「${r.name}」`,linkOf(t.id));$('rre').onclick=()=>{dt.i=-1;testRender()};window.scrollTo(0,0)}
+  fillAd('ad-result','result');$('rcp').onclick=()=>copyText(txt,'결과를 복사했어요');$('rsh').onclick=()=>shareNative(t.title,`나의 결과는 「${r.name}」`,linkOf(t.id));$('rre').onclick=()=>{dt.i=-1;testRender()};window.scrollTo(0,0)}
 
+// ===== 광고 자리 (site.json의 ads에 코드를 넣으면 나타남) =====
+function runHTML(el,html){el.innerHTML=html;el.querySelectorAll('script').forEach(o=>{const n=document.createElement('script');for(const a of o.attributes)n.setAttribute(a.name,a.value);n.textContent=o.textContent;o.replaceWith(n)})}
+function fillAd(id,slot){const el=$(id),code=(SITE.ads||{})[slot];if(!el)return;if(!code){el.innerHTML='';return}runHTML(el,code)}
 // ===== 댓글 (giscus) =====
 function comments(id){const g=SITE.giscus||{},box=$('giscus');
-  if(!g.repo||!g.repoId||!g.categoryId){box.className='cmtbox';box.textContent='댓글 기능을 준비하고 있어요. 곧 열릴 거예요!';return}
+  const off=!g.repo||!g.repoId||!g.categoryId;$('cmth').style.display=off?'none':'';box.style.display=off?'none':'';if(off)return;
   box.className='';box.innerHTML='';const sc=document.createElement('script');sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
   const a={repo:g.repo,'repo-id':g.repoId,category:g.category||'General','category-id':g.categoryId,mapping:'specific',term:'test-'+id,strict:'1','reactions-enabled':'1','emit-metadata':'0','input-position':'top',theme:'light',lang:'ko',loading:'lazy'};
   for(const k in a)sc.setAttribute('data-'+k,a[k]);box.appendChild(sc)}
@@ -379,6 +384,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';
   clearInterval(qTimer);
   const isTest=!!META[h];$('cmt').style.display=isTest?'':'none';
   if(v==='home')homeRender();if(v==='night')nightRender();if(v==='quick'){qs=null;quickRender()}if(v==='ink')inkRender();if(v==='mine')mineRender();if(v==='tv')loadTest(h);
+  fillAd('ad-page',isTest?'page':'');if(v==='home')fillAd('ad-home','home');else fillAd('ad-home','');
   if(isTest){document.title=META[h].title+' | '+(SITE.name||'심리 테스트 연구소');comments(h)}else document.title=SITE.name||'심리 테스트 연구소';
   window.scrollTo(0,0)}
 $('shl').onclick=()=>copyText(linkOf(cur),'링크를 복사했어요');
@@ -386,6 +392,7 @@ $('shn').onclick=()=>shareNative((META[cur]||{}).title||'심리 테스트 연구
 Promise.all([fetch('site.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('tests/index.json').then(r=>r.json())]).then(([site,list])=>{
   SITE=Object.assign(SITE,site);LIST=list;for(const t of list)META[t.id]=t;
   if(SITE.youtube){$('ytl').href=SITE.youtube}
+  if(SITE.ads&&SITE.ads.head){const h=document.createElement('div');runHTML(h,SITE.ads.head);[...h.childNodes].forEach(n=>document.head.appendChild(n))}
   addEventListener('hashchange',route);route()}).catch(()=>{$('cards').innerHTML='<p class="empty">테스트 목록을 불러오지 못했어요. 사이트를 웹 서버(배포 주소)에서 열어 주세요.</p>'});
 
 }
